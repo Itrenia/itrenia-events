@@ -1,0 +1,6 @@
+CODE_SECRET=change-me-32-random-characters-minimum
+EVENTS_BOT_TOKEN=123456:from-botfather
+TELEGRAM_WEBHOOK_SECRET=another-random-string
+GROUP_CHAT_ID=-100xxxxxxxxxx
+POLL_TOPIC_ID=
+OWNER_TELEGRAM_ID=123456789

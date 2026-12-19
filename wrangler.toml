@@ -1,0 +1,25 @@
+name = "itrenia-events"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+
+# The app is mounted at itrenia.com/events/*; see docs/PLAN.md section 2.
+routes = [{ pattern = "itrenia.com/events*", zone_name = "itrenia.com" }]
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "itrenia-events"
+database_id = "REPLACE_WITH_ID_FROM_wrangler_d1_create"
+migrations_dir = "migrations"
+
+# Daily at 01:00 Singapore time (17:00 UTC): opens the monthly poll, closes finished ones.
+[triggers]
+crons = ["0 17 * * *"]
+
+[vars]
+HUB_ORIGIN = "https://itreniahub.pages.dev"
+BASE_PATH = "/events"
